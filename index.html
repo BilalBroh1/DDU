@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>296 GT3 · Driver Display Unit</title>
+    <style>
+      :root {
+        color-scheme: dark;
+        font-family: Arial, sans-serif;
+        background: #101112;
+        color: #f5f5f3;
+        --accent: #bef078;
+      }
+      body {
+        margin: 0;
+        padding: 6vw 5vw;
+      }
+      main {
+        width: min(100%, 1080px);
+        margin: auto;
+      }
+      header {
+        padding-bottom: 28px;
+        border-bottom: 1px solid #34373a;
+      }
+      small {
+        font: 12px monospace;
+        color: var(--accent);
+        letter-spacing: 0.12em;
+      }
+      h1 {
+        font-size: clamp(34px, 5.2vw, 66px);
+        line-height: 1;
+        letter-spacing: -0.05em;
+        font-weight: 500;
+        margin: 20px 0 12px;
+      }
+      p {
+        color: #b9bdc1;
+        line-height: 1.55;
+        margin: 0;
+      }
+      section {
+        display: grid;
+        grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr);
+        align-items: center;
+        gap: 6%;
+        padding: 42px 0;
+      }
+      figure {
+        margin: 0 auto;
+        width: min(100%, 370px);
+      }
+      #model,
+      img {
+        display: block;
+        width: 100%;
+        aspect-ratio: 1;
+        touch-action: pan-y pinch-zoom;
+        cursor: grab;
+      }
+      #model:active {
+        cursor: grabbing;
+      }
+      [hidden] {
+        display: none !important;
+      }
+      figcaption {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        color: #b9bdc1;
+        font: 13px monospace;
+      }
+      button {
+        background: none;
+        border: 1px solid #43474b;
+        padding: 11px 17px;
+        border-radius: 7px;
+        color: inherit;
+        cursor: pointer;
+      }
+      button:hover,
+      :focus-visible {
+        color: var(--accent);
+      }
+      @media (max-width: 820px) {
+        section {
+          grid-template-columns: minmax(0, 1fr);
+          gap: 18px;
+          padding: 28px 0;
+        }
+        figure {
+          max-width: 310px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <header>
+        <small>296 GT3 &nbsp; / &nbsp; SIM RACING</small>
+        <h1>Driver Display Unit</h1>
+        <p>
+          Raise the RPM until the shift lights turn red. Shift up and watch the
+          revs drop at the same road speed.
+        </p>
+      </header>
+      <section aria-label="Simulated telemetry and enclosure">
+        <race-display></race-display>
+        <figure>
+          <img src="housing.webp" alt="Replica display housing" />
+          <canvas
+            id="model"
+            hidden
+            tabindex="0"
+            role="img"
+            aria-label="3D display. Drag or use the left and right arrow keys to rotate."
+          ></canvas>
+          <figcaption>296 GT3 replica <button hidden>Pause</button></figcaption>
+        </figure>
+      </section>
+      <p>Simulated speed in km/h · Neutral and six forward gears</p>
+    </main>
+    <script src="display.js"></script>
+    <script src="preview.bundle.js"></script>
+  </body>
+</html>

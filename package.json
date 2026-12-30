@@ -1,0 +1,11 @@
+{
+  "name": "sim-racing-ddu",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "build": "esbuild preview.js --bundle --minify --outfile=preview.bundle.js"
+  },
+  "dependencies": { "three": "0.188.0" },
+  "devDependencies": { "esbuild": "0.25.12" }
+}
